@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  background: linear-gradient(135deg,#ffd6e7,#ffeaf4);
+}
+
+/* Floating hearts, teddies, lilies */
+.floating {
+  position: fixed;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110vh); }
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  margin-top: 120px;
+  color: #ff2e75;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.yes { background: #ff2e75; color: white; }
+.no { background: #444; color: white; position: relative; }
+.hidden { display: none; }
+
+/* Flower and letter */
+#flowerArea { margin-top: 40px; }
+#lily { font-size: 120px; animation: pop 1.5s ease forwards; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity:1; } }
+
+#letter {
+  max-width: 600px;
+  margin: 30px auto;
+  font-size: 20px;
+  line-height: 1.8;
+  font-family: 'Great Vibes', cursive;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+  animation-delay: 2s;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+.popup {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.music-btn { margin-top: 30px; background: #ff77aa; color: white; padding:12px 25px; border-radius:30px; border:none; cursor:pointer; font-size:16px;}
+</style>
+</head>
+<body>
+
+<h1>Hello Love 💗</h1>
+
+<button class="music-btn" onclick="playMusic()">Play Music 🎶</button>
+
+<div id="proposal">
+  <h2>Will you be mine forever?</h2>
+  <button class="yes" onclick="sayYes()">Kabul Hai 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div id="flowerSection" class="hidden">
+  <button onclick="showFlower()">Grab Your Flower 🌸</button>
+</div>
+
+<div id="flowerArea" class="hidden">
+  <div id="lily">🌸</div>
+  <div id="letter">
+    <p>
+      When you love someone,<br>
+      you have to be brave —<br>
+      brave enough to tell them you love them,<br>
+      or brave enough to watch them love someone else.<br><br>
+      And I don’t want to be the second one.<br><br>
+      As I said earlier…<br>
+      I intend to be your last.<br><br>
+      Yours,<br>
+      Santa Klaus ❤️
+    </p>
+  </div>
+</div>
+
+<div id="popup" class="popup hidden">
+  <p>Are you sure, Love? Think again 😜💗</p>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="150">
+  <br><br>
+  <button onclick="closePopup()">Okay okay 😅</button>
+</div>
+
+<!-- Hidden YouTube iframe for music -->
+<iframe id="ytplayer" width="0" height="0"
+src="https://www.youtube.com/embed/Vabo2KVaEwA?enablejsapi=1"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+// Floating hearts generator
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  const arr = ["💖","🧸","🌸"];
+  heart.innerHTML = arr[Math.floor(Math.random()*arr.length)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20+20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}, 500);
+
+// No button escape
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+});
+noBtn.addEventListener("click",()=>{document.getElementById("popup").classList.remove("hidden");});
+function closePopup(){document.getElementById("popup").classList.add("hidden");}
+
+// Yes button
+function sayYes(){
+  alert("You just made me the happiest person alive 💖");
+  document.getElementById("flowerSection").classList.remove("hidden");
+}
+
+// Flower
+function showFlower(){document.getElementById("flowerArea").classList.remove("hidden");}
+
+// Music
+function playMusic(){
+  document.getElementById("ytplayer").contentWindow.postMessage(
+    '{"event":"command","func":"playVideo","args":""}',
+    '*'
+  );
+}
+</script>
+</body>
+</html>
